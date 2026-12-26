@@ -1,0 +1,41 @@
+% !TeX program = xelatex
+\documentclass{sysuthesis}
+
+\ctitle{门店高峰时段的排班优化研究}
+\etitle{Staff Scheduling During Peak Hours in Retail Stores}
+\cdegree{工商管理}
+\edegree{Business Administration}
+\cauthor{作者姓名}
+\eauthor{Student Name}
+\csupervisor{导师姓名}
+\esupervisor{Supervisor Name}
+\cassupervisor{}
+\eassupervisor{}
+\sysumakemetadata
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\pagestyle{empty}
+% 如学院要求合并电子封面，取消下一行注释。
+% \includepdf[pages=-]{body/cover.pdf}
+\sysumaketitlepage
+\input{body/declaration}
+\frontmatter
+\pagestyle{plain}
+\hypersetup{pageanchor=true}
+\include{body/cabstract}
+\include{body/eabstract}
+\mytableofcontents
+
+\pagestyle{empty} % 目录后的双面打印空白页不显示页码
+\mainmatter
+\pagestyle{plain}
+\include{body/c01}
+\include{body/c02}
+\include{body/c03}
+\mybibliography
+\appendix
+\include{body/appendix}
+\backmatter
+\include{body/thanking}
+\end{document}

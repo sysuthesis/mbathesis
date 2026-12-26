@@ -178,3 +178,13 @@ TSWLatexianTemp*
 
 # KBibTeX
 *~[0-9]*
+
+# Local output
+/build/
+/sysuthesis.pdf
+*.xdv
+.DS_Store
+
+# Personal thesis forms
+/body/cover.pdf
+/body/declaration.pdf

@@ -1,0 +1,40 @@
+\chapter{排班方案比较}
+\section{数据与方法}
+表~\ref{tab:wait} 列出了两个时段的模拟记录。为单独考察排班的影响，本例假设两种方案下每个时段的顾客人数相同。其他时段的人员安排保持不变，不纳入计算。
+
+\begin{table}[htbp]
+  \centering
+  \caption{两个时段的顾客人数与平均等待时间（模拟数据）}
+  \label{tab:wait}
+  \begin{tabular}{lrrr}
+    \toprule
+    时段 & 顾客人数 & 原方案（分钟） & 新方案（分钟） \\
+    \midrule
+    11:00--12:00 & 60 & 6 & 4 \\
+    15:00--16:00 & 30 & 2 & 3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+设第 $i$ 个时段有 $n_i$ 名顾客，平均等待时间为 $w_i$。两个时段合计的每人平均等待时间为
+\begin{equation}
+  \bar{w} = \frac{n_1 w_1 + n_2 w_2}{n_1+n_2} .
+  \label{eq:mean}
+\end{equation}
+
+\section{比较结果}
+按式~\eqref{eq:mean} 计算，原方案的平均等待时间约为 4.67 分钟，新方案约为 3.67 分钟。图~\ref{fig:wait} 展示了两个时段的变化方向。
+
+\begin{figure}[htbp]
+  \centering
+  % 每分钟对应 1 cm，图中数值与条宽使用同一个参数。
+  \newcommand{\waitbar}[2]{\textcolor{#1}{\rule{#2cm}{1.2ex}}\enspace #2 分钟}
+  \begin{tabular}{ll@{\quad}l}
+    午间 & 原方案 & \waitbar{black}{6} \\
+         & 新方案 & \waitbar{gray}{4} \\
+    下午 & 原方案 & \waitbar{black}{2} \\
+         & 新方案 & \waitbar{gray}{3}
+  \end{tabular}
+  \caption{排班调整前后各时段的平均等待时间}
+  \label{fig:wait}
+\end{figure}
