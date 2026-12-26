@@ -20,7 +20,7 @@ SysuThesis · Sun Yat-sen University MBA Thesis Template
 
 ## 编译
 
-在仓库根目录选择以下一种方式。输出均为 `build/sysuthesis.pdf`，首次编译后即可在本地打开。脚本只在 `build/` 下生成文件，不会删除已有 PDF。
+在仓库根目录选择以下一种方式。输出均为 `build/sysuthesis.pdf`，首次编译后即可在本地打开。重新编译会更新同名输出。
 
 ### 已安装 TeX Live 或 MacTeX
 
@@ -39,16 +39,17 @@ latexmk -xelatex -outdir=build -interaction=nonstopmode -halt-on-error -file-lin
 
 ### 使用本地 Docker
 
-首次构建需联网下载 Debian 和 TeX 软件包。构建只读取 Dockerfile。编译时挂载当前目录并关闭容器网络。
+在仓库根目录使用 Docker 和 POSIX shell（macOS、Linux 或 WSL）。首次运行会自动拉取[公共镜像](https://github.com/sysuthesis/texlive)。也可按镜像仓库的说明本地构建。
 
 ```sh
-docker build -t local/sysuthesis-tex:debian13 - < Dockerfile
-docker run --rm --network none -v "$PWD:/work" -w /work local/sysuthesis-tex:debian13 ./make
+./build-docker
 ```
+
+源码只读挂载，容器断网编译，成功后将 PDF 写入 `build/`。命令行模式只导出 `sysuthesis.pdf`。
 
 ### VS Code + LaTeX Workshop
 
-1. 启动 Docker，按上一节构建一次 `local/sysuthesis-tex:debian13` 镜像。已有该镜像可跳过构建。
+1. 启动 Docker，先执行一次 `./build-docker`，确认 `ghcr.io/sysuthesis/texlive:debian13` 可用。
 2. 在 VS Code 中打开整个仓库文件夹，安装推荐扩展 `James-Yu.latex-workshop`，打开 `sysuthesis.tex`。
 3. 保存 LaTeX 源文件即可触发 Docker 编译。首次编译也可点击编辑器右上角的 **Build LaTeX project**。看到状态栏对勾后，在主文件中按 macOS 的 `⌘⌥V` 或 Windows/Linux 的 `Ctrl+Alt+V`，在右侧打开 PDF 预览。
 

@@ -13,7 +13,7 @@
       "args": [
         "run", "--rm", "--network", "none",
         "-v", "%DIR%:%DIR%", "-w", "%DIR%",
-        "local/sysuthesis-tex:debian13", "./make"
+        "ghcr.io/sysuthesis/texlive:debian13", "./make"
       ]
     }
   ],
